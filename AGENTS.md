@@ -1,4 +1,4 @@
-# te-kae — Agent context
+# te-kae — Project context
 
 Minimal hackathon viewer with multi-source ingest and BFF.
 

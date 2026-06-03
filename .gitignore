@@ -34,9 +34,6 @@ yarn-error.log*
 .env*
 !.env.example
 
-# cursor mcp secrets
-.cursor/mcp.json
-
 # vercel
 .vercel
 
