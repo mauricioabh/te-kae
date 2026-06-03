@@ -1,0 +1,54 @@
+---
+description: Convenciones de código para te-kae
+globs:
+alwaysApply: true
+---
+
+# Convenciones de código
+
+## TypeScript
+
+- **Strict mode** — no usar `any` sin justificación
+- Tipos de dominio en `src/lib/taikai/types.ts`
+- Imports al top del archivo
+
+## Componentes
+
+- **Server Components** por defecto; `"use client"` solo con estado/efectos/eventos
+- Archivos: `PascalCase.tsx` para componentes
+- UI en `src/components/`; lógica en `src/lib/`
+
+## APIs (BFF)
+
+- Validar body/query con **Zod**
+- Llamadas a fuentes externas **solo en servidor** — nunca exponer claves al cliente
+- Respuestas JSON: `{ success, data?, error? }`
+- Sanitizar HTML de tabs con **isomorphic-dompurify** antes de renderizar
+
+## UI visible al usuario
+
+- Ver regla `ui-user-facing.mdc` y skill `user-facing-ui`
+- Textos centralizados en `src/lib/userMessages.ts` (`USER_COPY`, `toUserMessage`)
+- Sin nombres de env, GraphQL ni stack en pantalla
+
+## Estilos
+
+- **Tailwind CSS** + `cn()` de `src/lib/utils.ts`
+- Acento Taikai: `#4F46E5` (indigo-600)
+
+## Guardrails
+
+- No secretos en código
+- No editar `.env.local` — documentar en `.env.example` + `docs/ENV.md`
+- Pedir aprobación antes de cambios en: `graphql.ts`, `normalizeChallenge.ts`, ingest providers
+
+## Documentación — obligatorio tras implementar
+
+| Cambio | Actualizar |
+|--------|------------|
+| Nueva env | `.env.example` + `docs/ENV.md` |
+| API BFF nueva | `docs/TAIKAI_API.md` |
+| Dep significativa | `docs/TECH_STACK.md` |
+| Nuevo command Cursor | mencionar en `AGENTS.md` |
+
+Correr `/post-implementation` antes de `/ship`.

@@ -1,0 +1,30 @@
+---
+description: Texto y errores visibles al usuario final — sin detalles de arquitectura
+globs:
+  - "src/app/**"
+  - "src/components/**"
+alwaysApply: true
+---
+
+# UI orientada al usuario (te-kae)
+
+La interfaz es para **usuarios finales**, no para desarrolladores.
+
+## Prohibido en pantalla
+
+- Nombres de variables de entorno (`DATABASE_URL`, `.env.local`, etc.)
+- Stack, protocolos o integraciones internas (GraphQL, BFF, Route Handlers, ScraperAPI)
+- Rutas de API internas (`/api/...`) como texto explicativo
+- Mensajes de error técnicos crudos del servidor o de librerías
+- Instrucciones de configuración del proyecto o del IDE
+
+## Permitido
+
+- Marca del producto: **te-kae**, **TAIKAI** (plataforma de origen del hackathon)
+- Acciones claras: "Actualizar datos", enlaces externos al hackathon
+- Errores genéricos y accionables en español o inglés coherente con la UI
+
+## Errores
+
+- Mapear errores técnicos con `toUserMessage()` en `src/lib/userMessages.ts`
+- Loguear el detalle técnico solo en servidor (`console.error`), nunca en el HTML

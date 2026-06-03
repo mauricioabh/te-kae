@@ -1,0 +1,17 @@
+---
+description: Verificar build y deploy Vercel tras cambios
+globs:
+alwaysApply: false
+---
+
+# Verificación de deployment
+
+## Antes del push
+
+```powershell
+npm run typecheck
+npm run lint
+npm run build
+```
+
+No cerrar tareas de deploy sin build local exitoso.

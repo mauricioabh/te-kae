@@ -1,0 +1,34 @@
+---
+description: Contexto operativo te-kae — rutas, APIs y flujos
+globs:
+alwaysApply: true
+---
+
+# te-kae — contexto
+
+## Rutas UI
+
+| Ruta | Descripción |
+|------|-------------|
+| `/` | Grid denso de hackathons activos |
+| `/hackathons/[id]` | Detalle con tabs, timeline, enlace externo |
+
+## BFF
+
+| Endpoint | Uso |
+|----------|-----|
+| `GET /api/hackathons` | Lista completa activos |
+| `GET /api/hackathons/[id]` | Detalle + URL externa |
+| `POST /api/hackathons/ingest` | Recargar fuentes y guardar en Neon |
+
+## Filtro activos
+
+GraphQL `challenges(where: { isClosed: { equals: false } })` y filtros client-side (online).
+
+## URL Taikai externa
+
+`https://taikai.network/en/{orgSlug}/hackathons/{slug}`
+
+## Actualización de datos
+
+Botón **Actualizar datos** en la home → `POST /api/hackathons/ingest`. Sin cron.

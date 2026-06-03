@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "taikai": {
+      "url": "https://mcp.taikai.network/mcp"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+      }
+    },
+    "vercel": {
+      "command": "npx",
+      "args": ["-y", "@vercel/mcp-adapter"],
+      "env": {
+        "VERCEL_TOKEN": ""
+      }
+    }
+  }
+}

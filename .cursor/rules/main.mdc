@@ -1,0 +1,40 @@
+---
+description: Contexto del proyecto te-kae — visor minimalista de hackathons
+globs:
+alwaysApply: true
+---
+
+# te-kae
+
+Visor minimalista de hackathons **activos** (TAIKAI, Hack Club, MLH, lablab). Lista densa en una página, detalle por evento.
+
+## Stack
+
+- **Next.js 16** (App Router) — `src/app/`
+- **BFF** — Route Handlers en `src/app/api/` (hackathons ingest + read)
+- **TAIKAI GraphQL** — `src/lib/taikai/graphql.ts` (list + detail)
+- **Neon Postgres** — ingestas persistidas (`src/lib/db/`, `src/lib/hackathons/`)
+- **Tailwind CSS** — acento `#4F46E5`
+
+## Estructura
+
+```
+src/
+  app/
+    page.tsx                    — lista activos
+    hackathons/[id]/page.tsx    — detalle
+    api/
+      hackathons/               — BFF lista + detalle + ingest
+  components/                   — HackathonCard, Grid, Detail, Ingest
+  lib/taikai/                   — graphql, normalizeChallenge, types, urls
+  lib/hackathons/               — store, ingest, providers, filters
+docs/                           — TECH_STACK, ENV, TAIKAI_API
+```
+
+## Variables de entorno
+
+Ver `docs/ENV.md` y `.env.example`.
+
+## Documentación
+
+Ver `docs/` y `AGENTS.md`.

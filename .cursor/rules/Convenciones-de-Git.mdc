@@ -1,0 +1,25 @@
+---
+description: Convenciones de Git y ramas para te-kae
+globs:
+alwaysApply: true
+---
+
+# Convenciones de Git
+
+## Ramas
+
+- `main` — producción estable
+- `feat/<nombre>` — funcionalidades
+- `fix/<nombre>` — bugs
+- `docs/<nombre>` — solo documentación
+
+## Commits (Conventional Commits)
+
+`tipo(scope): descripción`
+
+Tipos: `feat`, `fix`, `refactor`, `style`, `chore`, `docs`, `test`, `ci`
+
+## Pull Requests
+
+- Descripción + cómo probar
+- Build local verde antes de merge

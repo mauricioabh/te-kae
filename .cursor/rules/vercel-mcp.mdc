@@ -1,0 +1,12 @@
+---
+description: Cuándo usar Vercel MCP
+globs: "**/*"
+alwaysApply: false
+---
+
+# Vercel MCP
+
+Usar para: deployments, logs, env en Vercel.
+
+- Root = app Next (no monorepo)
+- Variables: `docs/ENV.md`
